@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Botón Épico</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+
+      /* fondo animado */
+      background: linear-gradient(-45deg, #0b0f2a, #1a0040, #001f3f, #2b0033);
+      background-size: 400% 400%;
+      animation: fondoAnimado 12s ease infinite;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* partículas suaves */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: moverParticulas 20s linear infinite;
+    }
+
+    @keyframes moverParticulas {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-200px, -200px); }
+    }
+
+    #mensaje {
+      margin-top: 30px;
+      font-size: 36px;
+      font-weight: bold;
+      color: #b266ff;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+
+      text-shadow:
+        0 0 5px #b266ff,
+        0 0 10px #b266ff,
+        0 0 20px #9933ff,
+        0 0 40px #7a00cc,
+        0 0 80px #7a00cc;
+    }
+
+    .contenedor {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-grow: 1;
+      z-index: 1;
+    }
+
+    .boton-img {
+      width: 220px;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.1s ease;
+    }
+
+    .boton-img:hover {
+      filter: drop-shadow(0 0 15px red);
+    }
+
+    .boton-img:active {
+      transform: scale(0.9);
+      filter: brightness(0.8);
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="mensaje">Amazoom Puta</div>
+
+<div class="contenedor">
+  <img src="boton.png" class="boton-img" onclick="mostrarMensaje()">
+</div>
+
+<script>
+  function mostrarMensaje() {
+    const mensaje = document.getElementById("mensaje");
+
+    mensaje.style.opacity = "1";
+
+    setTimeout(() => {
+      mensaje.style.opacity = "0";
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
